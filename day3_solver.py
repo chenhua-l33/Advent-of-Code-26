@@ -34,8 +34,6 @@ class TreeMap:
             start_row = fix_row
         return cnt_square
 
-    def find_rotated_sqr_at_pos(self, start_row: int, start_col: int) -> int:
-
     def find_square_in_map(self) -> int:
         fin_cnt = 0
         for i in range(0, self.map_h - 1):
@@ -45,10 +43,32 @@ class TreeMap:
                 fin_cnt += self.find_square_at_pos(i, j)
         return fin_cnt
 
+    def rotate_sqr(self, start_row: int, start_col: int, end_row: int, end_col: int) -> int:
+        pos_dia_row = start_row + start_col - end_col
+        pos_dia_col = start_col + end_row - start_row
+        pos_last_row = end_row + start_col - end_col
+        pos_last_col = end_col + end_row - start_row
+        if pos_dia_row >= self.map_h or pos_dia_col >= self.map_l or pos_last_row >= self.map_l or pos_last_col >= self.map_h:
+            return 0
+        if self.treemap[pos_dia_row][pos_dia_col] == "#" and self.treemap[pos_last_row][pos_last_col] == "#":
+            return 1
+        return 0
+
     def find_rotated_sqr_in_map(self) -> int:
+        cnt = 0
+        for i in range(self.map_h - 1):
+            for j in range(self.map_l - 1):
+                if self.treemap[i][j] != "#":
+                    continue
+                for k in range(i + 1, self.map_h):
+                    for l in range(0, j + 1):
+                        if self.treemap[k][l] != "#":
+                            continue
+                        cnt += self.rotate_sqr(i, j, k, l)
+        return cnt
 
 if __name__ == "__main__":
     with open('day3_input.txt') as f:
         treemap = [line.strip() for line in f if line.strip()]
     tm = TreeMap(treemap)
-    print(tm.find_square_in_map())
+    print(tm.find_rotated_sqr_in_map())

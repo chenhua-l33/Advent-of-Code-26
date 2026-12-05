@@ -18,10 +18,11 @@ The repository is organised as follows:
 |-----|--------|--------|-------|
 | 01 | Dusty Shed | ✅ | `Counter` frequency ranking; product of top-3 and bottom-3 values |
 | 02 | Fulminating Farmland | ✅ | Colour-cycle traversal via modulo; greedy farthest-first variant |
-| 03 | Foggy Forest | ⬜ | — |
-| 04 | Perilous Pier | ... | ... |
+| 03 | Foggy Forest | ✅ | Corner scan for axis-aligned squares; 90° vector rotation for rotated square |
+| 04 | Perilous Pier | ⬜ | ... |
+| 05 | Rhythmic Factory | ⬜ | ... |
 
-Legend: ✅ cleared · 🟡 in progress · ⬜ not started
+Status: ✅ cleared · 🟡 in progress · ⬜ not started
 
 ## Instructions
 
