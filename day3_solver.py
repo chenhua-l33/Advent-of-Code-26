@@ -1,15 +1,54 @@
-with open('day3_input.txt') as f:
-    tree_map = [line.strip() for line in f if line.strip()]
-#print(tree_map)
-map_l = len(tree_map[0])
-map_h = len(tree_map)
-# length and height of map equal to 141
+class TreeMap:
+    def __init__(self, treemap: list[str]):
+        self.treemap = treemap
+        self.map_l = len(treemap[0])
+        self.map_h = len(treemap)
 
-class treeMap:
-    def __init__(self, map_l, map_h):
-        self.map_l = map_l
-        self.map_h = map_h
+    def find_hash_in_row(self, start_row: int, start_col: int) -> int:
+        # start position: a '#'
+        # start row range: start_row + 1 to map_h - 1
+        # start col range: start_col + 1 to map_l - 1
+        for i in range(start_row + 1, self.map_h):
+            if self.treemap[i][start_col] == "#":
+                return i
+        return -1
+    
+    def find_hash_in_col(self, start_row: int, start_col: int) -> int:
+        for j in range(start_col + 1, self.map_l):
+            if self.treemap[start_row][j] == "#":
+                return j
+        return -1
 
+    def find_square_at_pos(self, start_row: int, start_col: int) -> int:
+        cnt_square = 0
+        fix_row = 0
+        r = start_row
+        while fix_row < self.map_h and fix_row != -1:
+            fix_row = self.find_hash_in_row(start_row, start_col)
+            sqr_l = fix_row - r
+            if start_col + sqr_l >= self.map_l or fix_row == -1:
+                start_row = fix_row
+                continue
+            if self.treemap[r][start_col + sqr_l] == "#" and self.treemap[fix_row][start_col + sqr_l] == "#":
+                cnt_square += 1
+            start_row = fix_row
+        return cnt_square
 
+    def find_rotated_sqr_at_pos(self, start_row: int, start_col: int) -> int:
 
+    def find_square_in_map(self) -> int:
+        fin_cnt = 0
+        for i in range(0, self.map_h - 1):
+            for j in range(0, self.map_l - 1):
+                if self.treemap[i][j] != "#":
+                    continue
+                fin_cnt += self.find_square_at_pos(i, j)
+        return fin_cnt
 
+    def find_rotated_sqr_in_map(self) -> int:
+
+if __name__ == "__main__":
+    with open('day3_input.txt') as f:
+        treemap = [line.strip() for line in f if line.strip()]
+    tm = TreeMap(treemap)
+    print(tm.find_square_in_map())
